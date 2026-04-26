@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automação Meta Ads + Claude AI</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+:root{--p:#7C3AED;--pl:#A78BFA;--pd:#5B21B6;--s:#06B6D4;--a:#F59E0B;--g:#10B981;--r:#EF4444;--dk:#0F0A1E;--dk2:#1A1035;--dk3:#241848;--tx:#F1F5F9;--tm:#94A3B8;--g1:linear-gradient(135deg,#7C3AED,#06B6D4);--g2:linear-gradient(135deg,#F59E0B,#EF4444);--g3:linear-gradient(135deg,#10B981,#06B6D4)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--dk);color:var(--tx);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(15,10,30,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.06);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.1rem;background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--tm);text-decoration:none;font-size:0.85rem;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--tx)}
+.nav-cta{background:var(--g1);border:none;color:#fff;padding:8px 20px;border-radius:50px;font-size:0.85rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif}
+
+/* HERO */
+.hero{min-height:100vh;background:radial-gradient(ellipse at 20% 50%,rgba(124,58,237,0.25) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(6,182,212,0.15) 0%,transparent 50%),radial-gradient(ellipse at 60% 80%,rgba(245,158,11,0.1) 0%,transparent 50%),var(--dk);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 20px 60px;position:relative;overflow:hidden}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(124,58,237,0.15);top:50%;left:50%;transform:translate(-50%,-50%);animation:pulse 4s ease-in-out infinite}
+.ring1{width:500px;height:500px}
+.ring2{width:800px;height:800px;border-color:rgba(6,182,212,0.08);animation-delay:1s}
+.ring3{width:1100px;height:1100px;border-color:rgba(245,158,11,0.05);animation-delay:2s}
+@keyframes pulse{0%,100%{opacity:.4;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.03)}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.35);border-radius:50px;padding:8px 22px;font-size:12px;font-weight:700;color:var(--pl);margin-bottom:28px;position:relative;z-index:2;letter-spacing:1.5px;text-transform:uppercase}
+.dot-live{width:8px;height:8px;border-radius:50%;background:var(--g);animation:blink 1.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.8rem,6vw,5.5rem);font-weight:800;line-height:1.05;position:relative;z-index:2;margin-bottom:24px;letter-spacing:-1px}
+.gt{background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gt2{background:var(--g2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(1rem,2vw,1.25rem);color:var(--tm);max-width:680px;line-height:1.75;position:relative;z-index:2;margin-bottom:48px}
+.hero-stats{display:flex;gap:48px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2;margin-bottom:48px}
+.hs{text-align:center}
+.hs-num{font-family:'Space Grotesk',sans-serif;font-size:2.8rem;font-weight:800;background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.hs-lbl{font-size:.75rem;color:var(--tm);text-transform:uppercase;letter-spacing:1.5px;margin-top:6px}
+.hero-divider{width:1px;height:60px;background:rgba(255,255,255,0.1)}
+.btn-primary{background:var(--g1);border:none;color:#fff;padding:14px 36px;border-radius:50px;font-size:1rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;position:relative;z-index:2;box-shadow:0 8px 30px rgba(124,58,237,0.4);transition:transform 0.2s,box-shadow 0.2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(124,58,237,0.5)}
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--tm);font-size:11px;letter-spacing:1px;text-transform:uppercase;z-index:2;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+.scroll-hint svg{opacity:.5}
+
+/* SECTIONS */
+.sec{padding:90px 40px;max-width:1200px;margin:0 auto}
+.sec-alt{background:var(--dk2)}
+.sec-alt .inner{max-width:1200px;margin:0 auto;padding:90px 40px}
+.sec-label{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:var(--pl);margin-bottom:14px}
+.sec-label::before{content:'';width:24px;height:2px;background:var(--pl)}
+h2.sec-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:700;margin-bottom:14px;line-height:1.2}
+.sec-desc{color:var(--tm);font-size:1rem;line-height:1.75;max-width:660px;margin-bottom:52px}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:30px;transition:transform .3s,border-color .3s,box-shadow .3s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--g1);opacity:0;transition:opacity .3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(124,58,237,0.4);box-shadow:0 20px 60px rgba(124,58,237,0.18)}
+.card:hover::before{opacity:1}
+.ci{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:18px}
+.ci.p{background:rgba(124,58,237,0.18)}
+.ci.c{background:rgba(6,182,212,0.18)}
+.ci.a{background:rgba(245,158,11,0.18)}
+.ci.g{background:rgba(16,185,129,0.18)}
+.ci.r{background:rgba(239,68,68,0.18)}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:10px}
+.card p{color:var(--tm);font-size:.88rem;line-height:1.65}
+.card-tag{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--pl);margin-bottom:8px}
+
+/* TABLE */
+.tw{overflow-x:auto;border-radius:16px;border:1px solid rgba(255,255,255,0.08);margin-bottom:28px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+thead{background:rgba(124,58,237,0.18)}
+thead th{padding:14px 20px;text-align:left;font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--pl);white-space:nowrap}
+tbody tr{border-top:1px solid rgba(255,255,255,0.06);transition:background .2s}
+tbody tr:hover{background:rgba(255,255,255,0.03)}
+tbody td{padding:14px 20px;color:var(--tx);line-height:1.5}
+.highlight-row{background:rgba(124,58,237,0.12)!important}
+.highlight-row td{font-weight:600}
+
+/* BADGES */
+.badge{display:inline-block;padding:4px 12px;border-radius:50px;font-size:.72rem;font-weight:700}
+.bp{background:rgba(124,58,237,0.2);color:var(--pl);border:1px solid rgba(124,58,237,0.3)}
+.bg{background:rgba(16,185,129,0.2);color:#6EE7B7;border:1px solid rgba(16,185,129,0.3)}
+.ba{background:rgba(245,158,11,0.2);color:#FCD34D;border:1px solid rgba(245,158,11,0.3)}
+.bc{background:rgba(6,182,212,0.2);color:#67E8F9;border:1px solid rgba(6,182,212,0.3)}
+.br{background:rgba(239,68,68,0.2);color:#FCA5A5;border:1px solid rgba(239,68,68,0.3)}
+.bs{background:linear-gradient(135deg,rgba(245,158,11,0.25),rgba(239,68,68,0.25));color:#FCD34D;border:1px solid rgba(245,158,11,0.4)}
+
+/* METRICS */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-bottom:40px}
+.mc{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:26px;text-align:center;position:relative;overflow:hidden}
+.mc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px}
+.mc.p::after{background:var(--g1)}
+.mc.g::after{background:var(--g3)}
+.mc.a::after{background:var(--g2)}
+.mc.c::after{background:linear-gradient(135deg,#06B6D4,#3B82F6)}
+.mv{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;font-weight:800;line-height:1;margin-bottom:6px}
+.mc.p .mv{color:var(--pl)}
+.mc.g .mv{color:#6EE7B7}
+.mc.a .mv{color:#FCD34D}
+.mc.c .mv{color:#67E8F9}
+.ml{font-size:.72rem;color:var(--tm);text-transform:uppercase;letter-spacing:1.5px}
+.ms{font-size:.72rem;color:var(--tm);margin-top:6px}
+
+/* FLOW */
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;max-width:680px;margin:0 auto}
+.flow-step{width:100%}
+.fb{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:18px 24px;display:flex;align-items:center;gap:16px;transition:border-color .3s,box-shadow .3s}
+.fb:hover{border-color:rgba(124,58,237,0.45);box-shadow:0 8px 30px rgba(124,58,237,0.15)}
+.fi{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.fc h4{font-weight:700;font-size:.95rem;margin-bottom:3px}
+.fc p{font-size:.8rem;color:var(--tm)}
+.fa{display:flex;flex-direction:column;align-items:center;height:32px;position:relative}
+.fa::before{content:'';width:2px;height:24px;background:linear-gradient(to bottom,var(--p),var(--s))}
+.fa::after{content:'▼';position:absolute;bottom:0;font-size:10px;color:var(--s)}
+
+/* PROGRESS */
+.prog-item{margin-bottom:18px}
+.prog-hdr{display:flex;justify-content:space-between;margin-bottom:8px;font-size:.88rem}
+.prog-bar{height:8px;background:rgba(255,255,255,0.07);border-radius:50px;overflow:hidden}
+.prog-fill{height:100%;border-radius:50px}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:44px}
+.tl::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--p),var(--s),var(--g))}
+.tl-item{position:relative;margin-bottom:32px}
+.tl-dot{position:absolute;left:-36px;top:6px;width:16px;height:16px;border-radius:50%;border:2px solid var(--p);background:var(--dk);z-index:1}
+.tl-dot.active{background:var(--p);box-shadow:0 0 14px rgba(124,58,237,0.6)}
+.tl-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px 24px}
+.tl-tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--pl);margin-bottom:6px;display:block}
+.tl-box h4{font-weight:700;margin-bottom:6px;font-size:.95rem}
+.tl-box p{font-size:.83rem;color:var(--tm);line-height:1.6}
+.tl-amount{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;color:#6EE7B7;margin-top:8px}
+
+/* ROI */
+.roi-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:768px){.roi-grid{grid-template-columns:1fr}.nav-links{display:none}}
+.roi-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:28px}
+.roi-card h3{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.cost-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.cost-row:last-child{border-bottom:none;padding-top:14px;margin-top:4px}
+.cost-row.total{font-weight:700;font-size:1.05rem}
+.cost-label{color:var(--tm);font-size:.88rem}
+.cost-val{font-weight:600;font-size:.9rem}
+.cost-val.green{color:#6EE7B7}
+.cost-val.amber{color:#FCD34D}
+.cost-val.red{color:#FCA5A5}
+
+/* RISK */
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.risk-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px}
+.risk-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.risk-title{font-weight:700;font-size:.95rem}
+.risk-body{font-size:.83rem;color:var(--tm);line-height:1.6}
+.risk-mit{margin-top:10px;padding:10px 14px;background:rgba(16,185,129,0.08);border-radius:10px;border-left:3px solid var(--g);font-size:.8rem;color:#6EE7B7}
+
+/* CTA */
+.cta-section{background:radial-gradient(ellipse at 50% 50%,rgba(124,58,237,0.25) 0%,transparent 70%),var(--dk2);padding:100px 40px;text-align:center}
+.cta-section h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:800;margin-bottom:20px;line-height:1.1}
+.cta-section p{color:var(--tm);font-size:1.1rem;max-width:600px;margin:0 auto 40px;line-height:1.7}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.2);color:var(--tx);padding:14px 32px;border-radius:50px;font-size:.95rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:border-color .2s,background .2s}
+.btn-outline:hover{border-color:var(--pl);background:rgba(124,58,237,0.1)}
+
+/* FOOTER */
+footer{background:var(--dk);border-top:1px solid rgba(255,255,255,0.06);padding:32px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{font-family:'Space Grotesk',sans-serif;font-weight:800;background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.footer-note{font-size:.8rem;color:var(--tm)}
+.sources{font-size:.75rem;color:var(--tm);max-width:600px;line-height:1.6}
+.sources a{color:var(--pl);text-decoration:none}
+
+/* DIVIDER */
+.div-line{height:1px;background:linear-gradient(to right,transparent,rgba(255,255,255,0.08),transparent);margin:0 40px}
+
+/* CHIP ROW */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:50px;padding:6px 14px;font-size:.8rem;color:var(--tm)}
+.chip span{font-size:.9rem}
+
+/* COMPARISON */
+.compare-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:640px){.compare-wrap{grid-template-columns:1fr}}
+.compare-card{border-radius:20px;padding:28px}
+.compare-card.bad{background:rgba(239,68,68,0.07);border:1px solid rgba(239,68,68,0.2)}
+.compare-card.good{background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.2)}
+.compare-card h3{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.compare-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;font-size:.88rem;line-height:1.5}
+.compare-item .icon{flex-shrink:0;margin-top:1px}
+
+/* STACK */
+.stack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.stack-item{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px;display:flex;align-items:center;gap:14px}
+.stack-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.stack-info h4{font-weight:700;font-size:.9rem;margin-bottom:3px}
+.stack-info p{font-size:.78rem;color:var(--tm)}
+.stack-cost{font-size:.78rem;color:#6EE7B7;font-weight:600;margin-top:4px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">⚡ MetaAI Automation</div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#custos">Custos</a></li>
+    <li><a href="#fluxo">Fluxo</a></li>
+    <li><a href="#roi">ROI</a></li>
+    <li><a href="#riscos">Riscos</a></li>
+  </ul>
+  <button class="nav-cta">Apresentação 2026</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="ring ring1"></div>
+  <div class="ring ring2"></div>
+  <div class="ring ring3"></div>
+  <div class="hero-badge"><span class="dot-live"></span>Proposta de Investimento — Abril 2026</div>
+  <h1>Automatize 100% das<br>Campanhas <span class="gt">Meta Ads</span><br>com <span class="gt2">Claude AI</span></h1>
+  <p class="hero-sub">Uma operação de marketing digital inteiramente automatizada, escalável e lucrativa — usando o Claude como motor de inteligência para criar, publicar e otimizar anúncios no Meta sem intervenção manual constante.</p>
+  <div class="hero-stats">
+    <div class="hs"><div class="hs-num">75%</div><div class="hs-lbl">Margem Operacional</div></div>
+    <div class="hero-divider"></div>
+    <div class="hs"><div class="hs-num">8min</div><div class="hs-lbl">Por Campanha</div></div>
+    <div class="hero-divider"></div>
+    <div class="hs"><div class="hs-num">3x</div><div class="hs-lbl">Payback em Meses</div></div>
+    <div class="hero-divider"></div>
+    <div class="hs"><div class="hs-num">R$1,13</div><div class="hs-lbl">CPM Brasil</div></div>
+  </div>
+  <button class="btn-primary" onclick="document.getElementById('sobre').scrollIntoView({behavior:'smooth'})">Ver Apresentação Completa ↓</button>
+  <div class="scroll-hint">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    scroll
+  </div>
+</section>
+
+<!-- SOBRE -->
+<div class="div-line"></div>
+<section class="sec" id="sobre">
+  <div class="sec-label">Visão Geral</div>
+  <h2 class="sec-title">Por que este projeto<br>é uma oportunidade única?</h2>
+  <p class="sec-desc">O Meta declarou publicamente que quer automatizar 100% dos seus anúncios com IA até o fim de 2026. Nosso projeto posiciona o Claude como o cérebro criativo dessa automação — antes que o mercado sature.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="ci p">🤖</div>
+      <div class="card-tag">Tendência #1</div>
+      <h3>Meta + IA = 100% Automação</h3>
+      <p>O sistema Andromeda da Meta já melhora performance de anúncios em até 14%. O Advantage+ representa 70% do gasto total na plataforma em 2026.</p>
+    </div>
+    <div class="card">
+      <div class="ci c">⚡</div>
+      <div class="card-tag">Tendência #2</div>
+      <h3>Claude API — Cu
